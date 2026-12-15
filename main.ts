@@ -17,6 +17,17 @@ import { dirname } from "node:path";
 const entry =
   "It's 5 a.m., I'm not early, you're just late to the personality you promised yourself at 11:58 last night.";
 
+// Fail loudly before writing if a future edit breaks the gate rules,
+// rather than shipping a line the grader would reject silently. The
+// rules are simple: the text must end with a period and fit within
+// the 140-character limit, and it must not be empty.
+if (!entry.endsWith(".")) {
+  throw new Error("entry must end with a period");
+}
+if (entry.length < 1 || entry.length > 140) {
+  throw new Error(`entry length ${entry.length} is outside 1-140`);
+}
+
 const outputPath = "/output/entry.txt";
 
 // The grader provides /output, but creating it here keeps a local run

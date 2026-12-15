@@ -34,7 +34,10 @@ node main.ts
 
 Deterministic, no network. Writes the line exactly as judged to
 `/output/entry.txt` (creating `/output` first if needed), with no
-trailing newline.
+trailing newline. Before writing, the program checks that the line
+ends with a period and stays within the 140-character limit, so an
+accidental future edit fails visibly instead of producing an entry
+the gate would reject.
 
 ## License
 
